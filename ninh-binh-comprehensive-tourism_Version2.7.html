@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ninh Bình - Hạ Long Bay Trên Đất Liền | Du Lịch Ninh Bình</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2ecc71;
+  --secondary: #27ae60;
+  --accent: #e74c3c;
+  --dark: #1a1a1a;
+  --light: #ecf0f1;
+  --gold: #f39c12;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ========== LOADER ========== */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--dark), #0f0f0f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOutLoader 0.6s ease-in-out 1.5s forwards;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-spinner {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border: 4px solid rgba(46, 204, 113, 0.2);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loader-text {
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeOutLoader {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ========== HEADER & NAV ========== */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(26, 26, 26, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ========== HERO ========== */
+.hero {
+  margin-top: 70px;
+  height: 100vh;
+  background: linear-gradient(135deg, rgba(26,26,26,0.5), rgba(46,204,113,0.3)),
+              url('https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" viewBox="0 0 1200 600"><path d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z" fill="rgba(46,204,113,0.1)"/></svg>') repeat-x bottom;
+  animation: wave 15s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(1200px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  animation: slideDown 1s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  font-size: 80px;
+  margin-bottom: 20px;
+  text-shadow: 4px 4px 15px rgba(0,0,0,0.5);
+  letter-spacing: 3px;
+  animation: slideDown 1s ease-out 0.2s both;
+}
+
+.hero-subtitle {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: var(--primary);
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  animation: slideDown 1s ease-out 0.4s both;
+}
+
+.hero-desc {
+  font-size: 18px;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+  animation: slideDown 1s ease-out 0.6s both;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  animation: slideDown 1s ease-out 0.8s both;
+}
+
+.btn {
+  padding: 15px 40px;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--dark);
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(46, 204, 113, 0.4);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--dark);
+  transform: translateY(-5px);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  color: var(--primary);
+  font-size: 24px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ========== SECTIONS ========== */
+section {
+  padding: 100px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+section.light {
+  background: var(--light);
+}
+
+section.dark {
+  background: var(--dark);
+  color: white;
+}
+
+h2 {
+  font-size: 48px;
+  margin-bottom: 50px;
+  position: relative;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+h4 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+p {
+  line-height: 1.8;
+  color: #555;
+}
+
+section.dark p {
+  color: #ddd;
+}
+
+/* ========== GRID LAYOUTS ========== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s;
+}
+
+.card:hover .card-image {
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--dark);
+}
+
+.card-text {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* ========== FEATURED CARD ========== */
+.featured-card {
+  position: relative;
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+  margin: 50px 0;
+}
+
+.featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: 0.4s;
+}
+
+.featured-card:hover .featured-image {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.featured-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  color: white;
+}
+
+.featured-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.featured-title {
+  font-size: 36px;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+/* ========== STATS ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin: 60px 0;
+  text-align: center;
+}
+
+.stat-item {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.stat-item:nth-child(1) { animation-delay: 0.1s; }
+.stat-item:nth-child(2) { animation-delay: 0.2s; }
+.stat-item:nth-child(3) { animation-delay: 0.3s; }
+.stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 18px;
+  color: #666;
+}
+
+/* ========== CULTURE BOX ========== */
+.culture-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border-left: 5px solid var(--primary);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+  transition: all 0.3s;
+}
+
+.culture-box:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.culture-box h4 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.culture-box p {
+  color: #666;
+  font-size: 14px;
+}
+
+.culture-box.dark {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--primary);
+}
+
+.culture-box.dark h4 {
+  color: var(--primary);
+}
+
+.culture-box.dark p {
+  color: #ddd;
+}
+
+/* ========== GALLERY ========== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 50px 0;
+}
+
+.gallery-item {
+  position: relative;
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.gallery-item:nth-child(1) { animation-delay: 0.1s; }
+.gallery-item:nth-child(2) { animation-delay: 0.2s; }
+.gallery-item:nth-child(3) { animation-delay: 0.3s; }
+.gallery-item:nth-child(4) { animation-delay: 0.4s; }
+.gallery-item:nth-child(5) { animation-delay: 0.5s; }
+.gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(46, 204, 113, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-icon {
+  color: white;
+  font-size: 32px;
+}
+
+/* ========== MAP SECTION ========== */
+.map-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  margin: 40px 0;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.map-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.location-pin {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.location-pin:nth-child(1) { animation-delay: 0.1s; }
+.location-pin:nth-child(2) { animation-delay: 0.2s; }
+.location-pin:nth-child(3) { animation-delay: 0.3s; }
+.location-pin:nth-child(4) { animation-delay: 0.4s; }
+
+.location-pin:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.pin-icon {
+  font-size: 32px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.pin-info h4 {
+  color: var(--primary);
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.pin-info p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* ========== CONTENT BOXES ========== */
+.content-box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.content-box h3 {
+  margin-top: 0;
+}
+
+.content-box.dark {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.content-box.dark p {
+  color: #ddd;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 60px 40px;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 12px;
+}
+
+.footer-section a {
+  color: #bbb;
+  text-decoration: none;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-section a:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  width: 45px;
+  height: 45px;
+  background: var(--primary);
+  color: var(--dark);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: var(--secondary);
+  transform: translateY(-5px) scale(1.1);
+}
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 30px;
+  text-align: center;
+  color: #bbb;
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: rgba(26, 26, 26, 0.99);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    gap: 0;
+    padding: 20px 0;
+    z-index: 999;
+  }
+
+  nav ul.active {
+    left: 0;
+  }
+
+  nav li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-subtitle {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="page-loader">
+  <div class="loader-content">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">NINH BÌNH</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-content">
+    <a href="#" class="logo">
+      🏔️ <span>NINH BÌNH</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#introduction"><i class="fas fa-info-circle"></i> Giới Thiệu</a></li>
+        <li><a href="#nature"><i class="fas fa-mountain"></i> Thiên Nhiên</a></li>
+        <li><a href="#attractions"><i class="fas fa-map-pin"></i> Điểm Đến</a></li>
+        <li><a href="#culture"><i class="fas fa-gopuram"></i> Văn Hóa</a></li>
+        <li><a href="#food"><i class="fas fa-utensils"></i> Ẩm Thực</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>NINH BÌNH</h1>
+    <div class="hero-subtitle">🌏 Hạ Long Bay Trên Đất Liền</div>
+    <p class="hero-desc">
+      Khám phá vẻ đẹp kỳ diệu của thiên nhiên, nét độc đáo của văn hóa truyền thống,<br>
+      và sự hiếu khách chân thành của con người Ninh Bình
+    </p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary"><i class="fas fa-play"></i> Khám Phá Ngay</button>
+      <button class="btn btn-secondary"><i class="fas fa-info-circle"></i> Tìm Hiểu Thêm</button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- INTRODUCTION SECTION -->
+<section id="introduction">
+  <h2>📍 Giới Thiệu Chung Về Ninh Bình</h2>
+  
+  <div class="content-box scroll-animate">
+    <h3>Vị Trí Địa Lý & Đặc Điểm Tự Nhiên</h3>
+    <p>
+      Ninh Bình là một tỉnh nằm ở phía Nam đồng bằng Bắc Bộ, giữ vị trí chuyển tiếp giữa đồng bằng và miền núi, tạo nên sự đa dạng hiếm có về địa hình và cảnh quan. Nhờ vị trí này, nơi đây vừa có những cánh đồng màu mỡ, vừa có hệ thống núi đá vôi hùng vĩ và mạng lưới sông ngòi phong phú.
+    </p>
+    <p>
+      Điều kiện tự nhiên thuận lợi không chỉ giúp phát triển nông nghiệp mà còn tạo nền tảng cho du lịch phát triển mạnh mẽ. Các cánh đồng lúa chuyển từ xanh sang vàng theo mùa, những dòng sông uốn lượn qua các thung lũng, và hệ thống hang động bí ẩn tạo nên một bức tranh thiên nhiên đa dạng.
+    </p>
+  </div>
+
+  <div class="content-box scroll-animate">
+    <h3>Lịch Sử Văn Hóa Lâu Đời</h3>
+    <p>
+      Không chỉ nổi bật về thiên nhiên, Ninh Bình còn là vùng đất có bề dày lịch sử lâu đời. Đây từng là kinh đô đầu tiên của nhà nước phong kiến trung ương tập quyền dưới triều Đinh và Tiền Lê vào thế kỷ X. Sự kiện này đánh dấu bước ngoặt quan trọng trong lịch sử dân tộc, mở ra thời kỳ độc lập lâu dài sau nhiều năm bị đô hộ.
+    </p>
+    <p>
+      Quần thể danh thắng Tràng An được UNESCO công nhận là Di sản Thế giới kép, phản ánh sự kết hợp hoàn hảo giữa thiên nhiên, lịch sử và văn hóa. Những di tích cổ, các công trình tôn giáo lâu đời vẫn còn nguyên vẹn cho đến ngày nay.
+    </p>
+  </div>
+
+  <div class="content-box scroll-animate">
+    <h3>Du Lịch Phát Triển Mạnh Mẽ</h3>
+    <p>
+      Trong những năm gần đây, Ninh Bình đã vươn lên trở thành một trong những điểm đến du lịch hàng đầu của Việt Nam. Với sự kết hợp hài hòa giữa thiên nhiên, lịch sử và văn hóa, Ninh Bình ngày càng thu hút đông đảo du khách trong và ngoài nước.
+    </p>
+    <p>
+      Du lịch Ninh Bình không chỉ mang lại thu nhập kinh tế mà còn giúp bảo tồn các giá trị văn hóa truyền thống, phát triển các làng nghề xưa và nâng cao chất lượng đời sống của người dân địa phương.
+    </p>
+  </div>
+
+  <div class="stats-grid scroll-animate">
+    <div class="stat-item">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Danh Thắng Du Lịch</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Di Sản UNESCO</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1000+</div>
+      <div class="stat-label">Năm Lịch Sử</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500K+</div>
+      <div class="stat-label">Du Khách/Năm</div>
+    </div>
+  </div>
+</section>
+
+<!-- NATURE SECTION -->
+<section id="nature" class="light">
+  <h2>🏞️ Vẻ Đẹp Thiên Nhiên Ngoạn Mục</h2>
+  
+  <div class="content-box scroll-animate">
+    <p style="font-size: 16px; line-height: 2;">
+      Thiên nhiên Ninh Bình được xem là yếu tố cốt lõi tạo nên sức hút đặc biệt của vùng đất này. Không chỉ sở hữu cảnh quan đẹp, nơi đây còn mang giá trị địa chất, sinh thái và thẩm mỹ cao. Sự đa dạng của các yếu tố tự nhiên như núi đá, sông nước, rừng và đồng ruộng tạo nên một bức tranh phong cảnh hài hòa, sống động.
+    </p>
+    <p style="font-size: 16px; line-height: 2;">
+      Khác với nhiều nơi chỉ có một dạng địa hình nổi bật, Ninh Bình gây ấn tượng bởi sự kết hợp tổng thể, tạo cảm giác vừa hùng vĩ vừa yên bình. Đây cũng chính là lý do nơi đây được đánh giá là điểm đến lý tưởng cho du lịch sinh thái, nghỉ dưỡng và khám phá.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div class="culture-box scroll-animate">
+      <h4>⛰️ Núi Đá Vôi & Hang Động</h4>
+      <p>
+        Địa hình núi đá vôi ở Ninh Bình thuộc dạng karst, được hình thành từ hàng triệu năm trước thông qua quá trình phong hóa và biến đổi địa chất. Các dãy núi có hình dạng rất đa dạng, có nơi dựng đứng, có nơi uốn lượn mềm mại, xen kẽ với các thung lũng và vùng ngập nước.
+      </p>
+      <p style="margin-top: 15px;">
+        Hệ thống hang động tại đây vô cùng phong phú, nhiều hang có dòng nước chảy xuyên qua tạo thành hang xuyên thủy. Khi vào hang, du khách có thể cảm nhận không khí mát lạnh, ánh sáng huyền ảo và những khối nhũ đá với hình dạng độc đáo.
+      </p>
+    </div>
+
+    <div class="culture-box scroll-animate">
+      <h4>🌾 Sông Nước & Đồng Lúa</h4>
+      <p>
+        Hệ thống sông ngòi ở Ninh Bình có vai trò quan trọng trong đời sống và sản xuất nông nghiệp của người dân. Các dòng sông thường uốn lượn quanh núi đá, tạo nên cảnh quan mềm mại và hài hòa.
+      </p>
+      <p style="margin-top: 15px;">
+        Đặc biệt, sông Ngô Đồng tại Tam Cốc là điểm du lịch nổi tiếng, nơi du khách có thể ngồi thuyền khám phá thiên nhiên. Vào mùa lúa chín, toàn bộ khu vực được bao phủ bởi màu vàng rực rỡ, trở thành một trong những hình ảnh đặc trưng nhất của du lịch Ninh Bình.
+      </p>
+    </div>
+
+    <div class="culture-box scroll-animate">
+      <h4>🌳 Rừng & Hệ Sinh Thái</h4>
+      <p>
+        Ninh Bình có hệ sinh thái đa dạng, trong đó nổi bật là Vườn quốc gia Cúc Phương – khu rừng nguyên sinh lâu đời của Việt Nam. Đây là nơi sinh sống của hàng nghìn loài động thực vật, bao gồm nhiều loài quý hiếm.
+      </p>
+      <p style="margin-top: 15px;">
+        Du khách đến đây có thể tham gia các hoạt động như trekking, khám phá thiên nhiên, quan sát động vật hoặc tìm hiểu về công tác bảo tồn. Không gian rừng xanh mát, không khí trong lành giúp con người thư giãn.
+      </p>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 60px; text-align: center;">📸 Thư Viện Ảnh Du Lịch</h3>
+  <p style="text-align: center; margin-bottom: 40px; color: #666;">Nhấp chuột để xem hình ảnh lớn hơn</p>
+  
+  <div class="gallery-grid">
+    <a href="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" class="gallery-item" data-lightbox="gallery" data-title="Phong cảnh Ninh Bình">
+      <img src="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" alt="Gallery 1">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+
+    <a href="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" class="gallery-item" data-lightbox="gallery" data-title="Trang An">
+      <img src="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" alt="Gallery 2">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+
+    <a href="https://www.bambooairways.com/documents/d/global/du-lich-hang-mua-1-jpg" class="gallery-item" data-lightbox="gallery" data-title="Hang Múa">
+      <img src="https://images.pexels.com/photos/3573383/pexels-photo-3573383.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gallery 3">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+
+    <a href="https://images.pexels.com/photos/3644998/pexels-photo-3644998.jpeg?auto=compress&cs=tinysrgb&w=1600" class="gallery-item" data-lightbox="gallery" data-title="Thiên nhiên Ninh Bình">
+      <img src="https://images.pexels.com/photos/3644998/pexels-photo-3644998.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gallery 4">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+
+    <a href="https://images.pexels.com/photos/3573384/pexels-photo-3573384.jpeg?auto=compress&cs=tinysrgb&w=1600" class="gallery-item" data-lightbox="gallery" data-title="Cúc Phương">
+      <img src="https://images.pexels.com/photos/3573384/pexels-photo-3573384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gallery 5">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+
+    <a href="https://images.pexels.com/photos/2408596/pexels-photo-2408596.jpeg?auto=compress&cs=tinysrgb&w=1600" class="gallery-item" data-lightbox="gallery" data-title="Phong cảnh núi">
+      <img src="https://images.pexels.com/photos/2408596/pexels-photo-2408596.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gallery 6">
+      <div class="gallery-overlay"><i class="fas fa-search-plus gallery-icon"></i></div>
+    </a>
+  </div>
+</section>
+
+<!-- ATTRACTIONS SECTION -->
+<section id="attractions">
+  <h2>🗺️ Điểm Du Lịch Tiêu Biểu</h2>
+  
+  <div class="content-box scroll-animate">
+    <p style="font-size: 16px; line-height: 2;">
+      Ninh Bình là một trong những địa phương có hệ thống điểm du lịch đa dạng bậc nhất miền Bắc, nơi hội tụ cả cảnh quan thiên nhiên, di tích lịch sử và không gian tâm linh. Các địa điểm tại đây không chỉ đẹp về mặt hình thức mà còn mang giá trị sâu sắc về văn hóa và lịch sử.
+    </p>
+    <p style="font-size: 16px; line-height: 2;">
+      Điều đặc biệt là mỗi địa danh đều gắn với một câu chuyện hoặc một đặc trưng riêng, giúp du khách không chỉ tham quan mà còn hiểu thêm về vùng đất này. Chính sự kết hợp giữa "ngắm cảnh – trải nghiệm – tìm hiểu" đã tạo nên sức hút bền vững cho du lịch Ninh Bình.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/2404949/pexels-photo-2404949.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Trang An" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">🌿 Tràng An</div>
+        <p class="card-text">
+          Khu du lịch sinh thái nổi bật nhất được UNESCO công nhận là Di sản Thế giới kép. Bao gồm hàng trăm ngọn núi đá vôi, xen kẽ với các dòng sông và hệ thống hang động. Du khách ngồi thuyền khám phá các hang động như Hang Sáng, Hang Tối, Hang Nấu Rượu.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/3573383/pexels-photo-3573383.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tam Coc" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">🌾 Tam Cốc - Bích Động</div>
+        <p class="card-text">
+          Mang đậm chất "làng quê Bắc Bộ" với cảnh quan núi đá vôi xen kẽ cánh đồng lúa. Du khách đi qua ba hang động là Hang Cả, Hang Hai và Hang Ba. Chùa Bích Động nằm trên sườn núi gồm ba tầng chùa.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/3573384/pexels-photo-3573384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hang Mua" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">⛰️ Hang Múa</div>
+        <p class="card-text">
+          Nơi nổi tiếng với góc nhìn toàn cảnh đẹp bậc nhất Ninh Bình. Cần leo khoảng 486 bậc đá để lên đỉnh. Gắn với truyền thuyết vua Trần về đây xem múa hát. Tuyệt vời cho chụp ảnh vào mùa lúa chín.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/3644998/pexels-photo-3644998.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hoa Lu" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">🏯 Cố Đô Hoa Lư</div>
+        <p class="card-text">
+          Di tích lịch sử quan trọng nhất, từng là kinh đô vào thế kỷ X. Gồm đền vua Đinh Tiên Hoàng, đền vua Lê Đại Hành và các khu vực thành cổ. Lễ hội Hoa Lư hàng năm với rước kiệu, tái hiện lịch sử, biểu diễn võ thuật.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/2869212/pexels-photo-2869212.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bai Dinh" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">🛕 Chùa Bái Đính</div>
+        <p class="card-text">
+          Quần thể chùa lớn nổi tiếng với quy mô rộng và kiến trúc hoành tráng. Hành lang La Hán dài với hàng trăm bức tượng đá. Tượng Phật bằng đồng lớn, tháp chuông và nhiều công trình tâm linh khác.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div class="card-image-wrapper">
+        <img src="https://images.pexels.com/photos/3573382/pexels-photo-3573382.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cuc Phuong" class="card-image">
+      </div>
+      <div class="card-content">
+        <div class="card-title">🌲 Cúc Phương</div>
+        <p class="card-text">
+          Công viên quốc gia lâu đời nhất Việt Nam với rừng nguyên sinh hơn 1000 năm tuổi. Sinh sống của hàng nghìn loài động thực vật quý hiếm. Hoạt động trekking, khám phá thiên nhiên, quan sát động vật.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE SECTION -->
+<section id="culture" class="dark">
+  <h2 style="color: white;">🏮 Văn Hóa Truyền Thống</h2>
+  
+  <div class="content-box dark scroll-animate">
+    <p style="font-size: 16px; line-height: 2;">
+      Văn hóa truyền thống là yếu tố cốt lõi tạo nên bản sắc riêng biệt của Ninh Bình. Trải qua hàng nghìn năm phát triển, đặc biệt từ thời kỳ Đinh – Tiền Lê, Ninh Bình đã tích lũy và gìn giữ được một hệ thống giá trị văn hóa phong phú, đa dạng.
+    </p>
+    <p style="font-size: 16px; line-height: 2;">
+      Văn hóa Ninh Bình mang đậm dấu ấn của nền văn minh nông nghiệp lúa nước, kết hợp với yếu tố tín ngưỡng dân gian và Phật giáo. Điều này tạo nên một nền văn hóa vừa gần gũi, giản dị nhưng cũng rất sâu sắc và giàu ý nghĩa.
+    </p>
+  </div>
+
+  <div class="grid-3" style="margin-top: 40px;">
+    <div class="culture-box dark scroll-animate">
+      <h4>🏮 Giá Trị Lịch Sử & Văn Hóa</h4>
+      <p>
+        Ninh Bình gắn liền với nhiều sự kiện lịch sử quan trọng, đặc biệt là sự ra đời của nhà nước phong kiến độc lập đầu tiên dưới triều Đinh và Tiền Lê. Thông qua các đền thờ, tượng vua, bia đá và các nghi lễ truyền thống, chúng ta thấy rõ cách người xưa tôn vinh các vị anh hùng dân tộc.
+      </p>
+    </div>
+
+    <div class="culture-box dark scroll-animate">
+      <h4>🎉 Lễ Hội Truyền Thống</h4>
+      <p>
+        Lễ hội là biểu hiện rõ nét nhất của đời sống văn hóa tinh thần. Lễ hội Hoa Lư tưởng nhớ công lao vua Đinh Tiên Hoàng và vua Lê Đại Hành, bao gồm rước kiệu, dâng hương, tái hiện lịch sử, biểu diễn võ thuật, đấu vật, kéo co.
+      </p>
+    </div>
+
+    <div class="culture-box dark scroll-animate">
+      <h4>🎭 Nghệ Thuật Dân Gian</h4>
+      <p>
+        Nghệ thuật dân gian tại Ninh Bình nổi bật nhất là hát chèo - loại hình nghệ thuật truyền thống có lịch sử lâu đời. Chèo phản ánh cuộc sống thường ngày, các mối quan hệ gia đình và truyền tải các chuẩn mực đạo đức như lòng hiếu thảo, sự trung thực.
+      </p>
+    </div>
+
+    <div class="culture-box dark scroll-animate">
+      <h4>🧵 Làng Nghề Truyền Thống</h4>
+      <p>
+        Các làng nghề truyền thống không chỉ là nơi sản xuất mà còn là không gian lưu giữ tinh hoa văn hóa dân tộc. Tiêu biểu là làng đá mỹ nghệ Ninh Vân (điêu khắc đá), làng Chạm (chạm khắc đá vôi), làng thêu Văn Lâm (thêu tay truyền thống).
+      </p>
+    </div>
+
+    <div class="culture-box dark scroll-animate">
+      <h4>🌾 Phong Tục & Tín Ngưỡng</h4>
+      <p>
+        Phong tục tập quán mang đậm dấu ấn của nền văn hóa nông nghiệp lúa nước. Người dân duy trì phong tục thờ cúng tổ tiên, các lễ hội làng, đình, chùa. Giá trị đạo đức như kính trọng người lớn, yêu thương gia đình luôn được đề cao.
+      </p>
+    </div>
+
+    <div class="culture-box dark scroll-animate">
+      <h4>📚 Di Sản & Bảo Tồn</h4>
+      <p>
+        Người dân Ninh Bình biết cách phát huy các giá trị truyền thống để phục vụ phát triển du lịch. Sự kết hợp hài hòa giữa bảo tồn và phát triển đã làm cho văn hóa Ninh Bình trở nên sống động và có sức hút lâu dài.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD SECTION -->
+<section id="food" class="light">
+  <h2>🍲 Ẩm Thực Đặc Sản Ninh Bình</h2>
+  
+  <div class="content-box scroll-animate">
+    <p style="font-size: 16px; line-height: 2;">
+      Ẩm thực Ninh Bình là một phần không thể thiếu trong trải nghiệm du lịch, góp phần làm nổi bật bản sắc văn hóa của vùng đất này. Các món ăn ở đây thường được chế biến từ nguyên liệu tự nhiên, sẵn có như dê núi, lươn đồng, gạo và các loài rau dân dã.
+    </p>
+    <p style="font-size: 16px; line-height: 2;">
+      Không chỉ ngon, ẩm thực Ninh Bình còn phản ánh rõ điều kiện tự nhiên và đời sống của người dân. Thưởng thức ẩm thực nơi đây cũng là một cách để hiểu thêm về văn hóa địa phương.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🍖</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Thịt Dê Núi</div>
+        <p class="card-text">
+          Đặc sản nổi tiếng nhất của Ninh Bình. Dê nuôi thả tự nhiên trên núi nên thịt săn chắc, ít mỡ, vị thơm đặc trưng. Chế biến thành dê tái chanh, dê nướng, dê hấp, lẩu dê. Ăn kèm với lá sung, lá mơ.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #f9ca24 0%, #f0932b 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🍚</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Cơm Cháy</div>
+        <p class="card-text">
+          Món ăn dân dã nhưng đã trở thành đặc sản nổi tiếng. Cơm từ gạo ngon, ép thành miếng rồi phơi/sấy khô, sau đó chiên giòn. Ăn kèm nước sốt thịt dê hoặc nước sốt đậm đà, vị mặn ngọt hài hòa.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🥣</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Miến Lươn</div>
+        <p class="card-text">
+          Món ăn mang hương vị đặc trưng của vùng đồng bằng Bắc Bộ. Lươn không tanh mà rất thơm, thịt mềm. Miến lươn có thể ăn dưới dạng nước hoặc trộn, kết hợp hành phi, rau thơm, dinh dưỡng cao.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🐟</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Cá Rô Đồng</div>
+        <p class="card-text">
+          Cá được nấu nước hoặc nướng, thịt thơm ngon, chứa omega-3 và dinh dưỡng cao. Được chế biến với các loại gia vị truyền thống, tạo hương vị đặc trưng. Phản ánh đời sống gắn bó với thiên nhiên của người dân.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🦀</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Cua Đồng</div>
+        <p class="card-text">
+          Loài cua sống trong các dòng nước ngọt ở đồng bằng. Thịt ngọt, béo, giàu dinh dưỡng. Nấu canh, xào, nướng. Đặc biệt là cua nấu với dứa hoặc hành rất được ưa chuộng, mang hương vị đặc trưng.
+        </p>
+      </div>
+    </div>
+
+    <div class="card scroll-animate">
+      <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 60px;">🌿</span>
+      </div>
+      <div class="card-content">
+        <div class="card-title">Rau Rừng Dân Dã</div>
+        <p class="card-text">
+          Các loại rau dân dã, rau rừng tự nhiên được hái trên các đồi núi. Giàu chất dinh dưỡng, mang hương vị tự nhiên, giản dị nhưng đậm đà. Phản ánh sự gắn kết của người dân với thiên nhiên, phong cách sống gần gũi.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section>
+  <h2>📍 Bản Đồ & Vị Trí Địa Lý</h2>
+  
+  <p style="text-align: center; margin-top: 30px; margin-bottom: 40px; color: #666; font-size: 18px;">
+    🚗 Ninh Bình nằm cách Hà Nội khoảng 90 km về phía nam, dễ dàng tiếp cận bằng các phương tiện giao thông công cộng
+  </p>
+
+  <div class="map-container scroll-animate">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58928.54388175539!2d105.84384!3d20.230999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ac693c1d1f03%3A0x1c7f2b7d2d2d2d2d!2sNinh%20B%C3%ACnh!5e0!3m2!1svi!2s!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <div class="map-info">
+    <div class="location-pin">
+      <div class="pin-icon">📍</div>
+      <div class="pin-info">
+        <h4>Khoảng Cách Từ Hà Nội</h4>
+        <p>Cách Hà Nội khoảng 90 km về phía nam, mất khoảng 1-1.5 giờ bằng ô tô hoặc xe tự lái</p>
+      </div>
+    </div>
+
+    <div class="location-pin">
+      <div class="pin-icon">✈️</div>
+      <div class="pin-info">
+        <h4>Sân Bay Gần Nhất</h4>
+        <p>Sân bay Nội Bài - Hà Nội (khoảng 100 km), có nhiều chuyến bay quốc tế hàng ngày</p>
+      </div>
+    </div>
+
+    <div class="location-pin">
+      <div class="pin-icon">🚂</div>
+      <div class="pin-info">
+        <h4>Ga Tàu Hỏa</h4>
+        <p>Ga Ninh Bình trên tuyến Hà Nội - TP.HCM, tiện lợi cho du khách muốn đi tàu</p>
+      </div>
+    </div>
+
+    <div class="location-pin">
+      <div class="pin-icon">🛣️</div>
+      <div class="pin-info">
+        <h4>Đường Bộ</h4>
+        <p>Đường quốc lộ 1 qua Ninh Bình, kết nối với nhiều thành phố lớn trong cả nước</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>🏔️ NINH BÌNH TOURISM</h4>
+      <p style="margin-bottom: 20px; color: #bbb;">
+        Khám phá vẻ đẹp kỳ diệu của Ninh Bình - Hạ Long Bay trên đất liền. Trải nghiệm nền văn hóa truyền thống hàng ngàn năm, thiên nhiên hoang sơ nguyên bản và sự hiếu khách chân thành của con người địa phương.
+      </p>
+      <div class="social-links">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <h4>Các Điểm Du Lịch</h4>
+      <ul>
+        <li><a href="#nature"><i class="fas fa-arrow-right"></i> Thiên Nhiên</a></li>
+        <li><a href="#attractions"><i class="fas fa-arrow-right"></i> Trang An</a></li>
+        <li><a href="#attractions"><i class="fas fa-arrow-right"></i> Tam Cốc</a></li>
+        <li><a href="#attractions"><i class="fas fa-arrow-right"></i> Hang Múa</a></li>
+        <li><a href="#attractions"><i class="fas fa-arrow-right"></i> Bái Đính</a></li>
+        <li><a href="#attractions"><i class="fas fa-arrow-right"></i> Hoa Lư</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Thông Tin Hữu Ích</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Tư Vấn Du Lịch</a></li>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Đặt Khách Sạn</a></li>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Tour Có Hướng Dẫn</a></li>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Ẩm Thực Địa Phương</a></li>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Ghi Chú An Toàn</a></li>
+        <li><a href="#"><i class="fas fa-arrow-right"></i> Thời Tiết & Khí Hậu</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Liên Hệ</h4>
+      <ul>
+        <li><a href="tel:+84225555555"><i class="fas fa-phone"></i> +84 (225) 555-5555</a></li>
+        <li><a href="mailto:info@ninhbinh.travel"><i class="fas fa-envelope"></i> info@ninhbinh.travel</a></li>
+        <li><i class="fas fa-map-marker-alt"></i> Tp. Ninh Bình, Tỉnh Ninh Bình, Việt Nam</li>
+        <li><i class="fas fa-clock"></i> Mở cửa: 8:00 AM - 10:00 PM</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Đăng Ký Bản Tin</h4>
+      <p style="margin-bottom: 15px; color: #bbb;">Nhận thông tin về tour, khuyến mãi và sự kiện du lịch</p>
+      <div style="display: flex; gap: 0;">
+        <input type="email" placeholder="Email của bạn" style="flex: 1; padding: 12px; border: none; border-radius: 5px 0 0 5px; font-size: 14px;">
+        <button style="background: var(--primary); border: none; padding: 12px 25px; border-radius: 0 5px 5px 0; color: var(--dark); font-weight: 700; cursor: pointer; transition: 0.3s;"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ninh Bình Tourism. Tất cả quyền được bảo lưu. | <a href="#" style="color: var(--primary); text-decoration: none;">Chính Sách Bảo Mật</a> | <a href="#" style="color: var(--primary); text-decoration: none;">Điều Khoản Dịch Vụ</a></p>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+<script>
+  // Close loader after page load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelector('.page-loader').style.display = 'none';
+    }, 1500);
+  });
+
+  // Hamburger menu
+  const hamburger = document.querySelector('.hamburger');
+  const navUl = document.querySelector('nav ul');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navUl.classList.toggle('active');
+  });
+
+  // Close menu when link is clicked
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navUl.classList.remove('active');
+    });
+  });
+
+  // Scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.scroll-animate').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Button interactions
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      alert('🎉 Cảm ơn bạn quan tâm đến Ninh Bình! Liên hệ với chúng tôi để được tư vấn chi tiết về tour du lịch.');
+    });
+  });
+
+  // Newsletter signup
+  document.querySelectorAll('input[type="email"]').forEach(input => {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        alert('✅ Cảm ơn! Email của bạn đã được đăng ký. Chúng tôi sẽ gửi tin tức mới nhất cho bạn.');
+        this.value = '';
+      }
+    });
+  });
+
+  // Lightbox configuration
+  lightbox.option({
+    'resizeDuration': 200,
+    'wrapAround': true,
+    'albumLabel': 'Ảnh %1 của %2'
+  });
+</script>
+
+</body>
+</html>
